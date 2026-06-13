@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charlie IA — Agente de Ventas Inteligente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Slide Canvas & Ambient Accents -->
+  <div class="canvas-wrapper">
+    <div class="gradient-accent accent-top-left"></div>
+    <div class="gradient-accent accent-bottom-right"></div>
+    <div class="gradient-accent accent-middle-left"></div>
+
+    <!-- Header Logo -->
+    <header class="header-logo">
+      <img src="logo.png" alt="Charlie IA" class="logo-img">
+      <span class="logo-tag">Charlie IA Core v1.0</span>
+    </header>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+      <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        style="display: none;">
+        <circle cx="12" cy="12" r="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path
+          d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- Fullscreen Toggle Button -->
+    <button class="fullscreen-toggle" id="fullscreenToggle" aria-label="Pantalla completa">
+      <svg class="fullscreen-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M15 3h6v6M9 21H3v-6M21 15v6h-6M3 9V3h6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- Hamburger Toggle -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir índice">
+      <svg class="menu-icon" viewBox="0 0 24 24">
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+    </button>
+
+    <!-- Sidebar Slide-out Index Menu -->
+    <nav class="sidebar-menu" id="sidebarMenu">
+      <h3 class="menu-title">Índice</h3>
+      <ul class="menu-list">
+        <li class="menu-item active" data-slide="0">
+          <span class="menu-item-num">01</span>
+          <span class="menu-item-text">El Proyecto</span>
+        </li>
+        <li class="menu-item" data-slide="1">
+          <span class="menu-item-num">02</span>
+          <span class="menu-item-text">La Oportunidad</span>
+        </li>
+        <li class="menu-item" data-slide="2">
+          <span class="menu-item-num">03</span>
+          <span class="menu-item-text">Arquitectura Omnicanal</span>
+        </li>
+        <li class="menu-item" data-slide="3">
+          <span class="menu-item-num">04</span>
+          <span class="menu-item-text">Ciclo de Vida del Lead</span>
+        </li>
+        <li class="menu-item" data-slide="4">
+          <span class="menu-item-num">05</span>
+          <span class="menu-item-text">Otras Automatizaciones</span>
+        </li>
+        <li class="menu-item" data-slide="5">
+          <span class="menu-item-num">06</span>
+          <span class="menu-item-text">Trazabilidad y Control</span>
+        </li>
+        <li class="menu-item" data-slide="6">
+          <span class="menu-item-num">07</span>
+          <span class="menu-item-text">Métricas de Impacto</span>
+        </li>
+        <li class="menu-item" data-slide="7">
+          <span class="menu-item-num">08</span>
+          <span class="menu-item-text">Retorno de Inversión (ROI)</span>
+        </li>
+        <li class="menu-item" data-slide="8">
+          <span class="menu-item-num">09</span>
+          <span class="menu-item-text">Preguntas</span>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Slim Progress Bar -->
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <!-- Slides Container -->
+    <main class="slides-container" id="slidesContainer">
+
+      <!-- Slide 1: Portada / Inicio -->
+      <section class="slide active" id="slide1" style="align-items: center; text-align: center; width: 100%;">
+        <div
+          style="max-width: 900px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          <div class="text-side" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+            <div class="system-status-indicator" style="margin-bottom: 28px; align-self: center;">
+              <span class="status-dot"></span>
+              <span class="status-text">Propuesta de Proyecto</span>
+            </div>
+            <h1 class="headline"
+              style="font-size: clamp(2.8rem, 5.5vw, 4.5rem); line-height: 1.15; margin-bottom: 24px; text-align: center;">
+              Proyecto Charlie IA<br><em>Agente Autónomo</em></h1>
+            <p class="explanation"
+              style="font-size: 1.22rem; line-height: 1.6; max-width: 720px; margin-bottom: 48px; text-align: center; margin-left: auto; margin-right: auto;">
+              Un sistema de inteligencia artificial para la automatización comercial: califica leads en segundos, asigna
+              el comercial adecuado y realiza seguimientos 24/7 sin intervención humana.</p>
+
+            <!-- Highlights tag container -->
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%;">
+              <span
+                style="font-size: 0.72rem; background: var(--bg-tertiary); color: var(--text-secondary); padding: 6px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); font-weight: 500;">Scoring
+                de leads</span>
+              <span
+                style="font-size: 0.72rem; background: var(--bg-tertiary); color: var(--text-secondary); padding: 6px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); font-weight: 500;">Asignación
+                automática</span>
+              <span
+                style="font-size: 0.72rem; background: var(--bg-tertiary); color: var(--text-secondary); padding: 6px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); font-weight: 500;">Seguimientos
+                24/7</span>
+              <span
+                style="font-size: 0.72rem; background: var(--bg-tertiary); color: var(--text-secondary); padding: 6px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); font-weight: 500;">CRM
+                • ERP • Email</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: El problema real -->
+      <section class="slide" id="slide2">
+        <div class="content-split">
+          <div class="text-side">
+            <div class="label-group">
+              <span class="label-es">La Oportunidad</span>
+              <span class="label-en">Response Latency</span>
+            </div>
+            <h2 class="headline">Resolviendo la Latencia:<br><em>El Impacto Comercial</em></h2>
+            <p class="explanation">El tiempo de respuesta es el factor crítico en ventas digitales. Cada minuto de
+              demora enfría el prospecto. Charlie IA soluciona este cuello de botella mediante procesamiento automático
+              en tiempo real.</p>
+
+
+
+            <ul class="bullet-list">
+              <li class="bullet-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                <div class="bullet-text">
+                  <strong>Pérdida de interés inmediata:</strong> Responder tras 5 minutos reduce la conversión
+                  drásticamente.
+                </div>
+              </li>
+              <li class="bullet-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                <div class="bullet-text">
+                  <strong>Dependencia humana:</strong> La velocidad de respuesta no debería depender de un horario de
+                  oficina.
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="visual-side">
+            <div class="scribble-svg-container">
+              <!-- Lead Qualification Funnel Representation -->
+              <svg width="480" height="300" viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid background pattern lines -->
+                <line x1="10" y1="150" x2="470" y2="150" stroke="var(--border-light)" stroke-width="0.8"
+                  stroke-dasharray="2 4" />
+                <line x1="240" y1="10" x2="240" y2="290" stroke="var(--border-light)" stroke-width="0.8"
+                  stroke-dasharray="2 4" />
+
+                <!-- Left Inlet lines (Raw Lead paths merging) - Thicker & Higher Contrast -->
+                <path d="M 40 80 Q 120 80 180 140" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" />
+                <path d="M 40 150 L 180 150" stroke="var(--text-secondary)" stroke-width="2" fill="none" />
+                <path d="M 40 220 Q 120 220 180 160" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" />
+
+                <!-- Right Outlet lines (Sorted paths branching out) - Thicker & High Contrast -->
+                <!-- Hot Lead branch (Success) - Bold Accent Blue -->
+                <path d="M 280 140 Q 340 90 440 90" stroke="var(--accent-blue)" stroke-width="2.5" fill="none" />
+                <!-- Cold Lead branch (Nurturing) - Thicker Dashed grey -->
+                <path d="M 280 160 Q 340 210 440 210" stroke="var(--text-secondary)" stroke-width="1.5"
+                  stroke-dasharray="4 4" fill="none" />
+
+                <!-- Center Funnel / Filter Chamber - Strong Accent Blue Border -->
+                <polygon points="180,110 280,110 300,150 280,190 180,190 160,150" fill="var(--bg-secondary)"
+                  stroke="var(--accent-blue)" stroke-width="1.5" />
+                <!-- Glowing Filter Core -->
+                <circle cx="230" cy="150" r="24" class="filter-core-pulse" />
+                <circle cx="230" cy="150" r="10" fill="var(--accent-blue)" />
+
+                <!-- Labels inside Filter - Highly Visible -->
+                <text x="230" y="153" fill="#ffffff" font-family="var(--font-headlines)" font-size="9" font-weight="800"
+                  text-anchor="middle">AI</text>
+                <text x="230" y="212" fill="var(--text-primary)" font-family="var(--font-headlines)" font-size="11"
+                  font-weight="700" text-anchor="middle" letter-spacing="0.04em">FILTRO INTELIGENTE</text>
+
+                <!-- Outer Labels - Highly Visible with Increased Font Size and Contrast -->
+                <text x="40" y="60" fill="var(--text-primary)" font-family="var(--font-body)" font-size="11"
+                  font-weight="700">Leads Entrantes</text>
+                <text x="440" y="74" fill="var(--accent-blue)" font-family="var(--font-headlines)" font-size="12"
+                  font-weight="800" text-anchor="end">INTERÉS ALTO (Ventas)</text>
+                <text x="440" y="234" fill="var(--text-secondary)" font-family="var(--font-headlines)" font-size="11"
+                  font-weight="700" text-anchor="end">INTERÉS BAJO (Seguimiento Automático)</text>
+
+                <!-- ================= ANIMATED PARTICLES ================= -->
+                <!-- Inlet leads sliding in - Larger dots -->
+                <circle cx="0" cy="0" r="6" fill="var(--text-secondary)" class="lead-inlet-dot"
+                  style="animation-delay: 0s; offset-path: path('M 40 80 Q 120 80 180 140');" />
+                <circle cx="0" cy="0" r="6" fill="var(--text-secondary)" class="lead-inlet-dot"
+                  style="animation-delay: 1.3s; offset-path: path('M 40 150 L 180 150');" />
+                <circle cx="0" cy="0" r="6" fill="var(--text-secondary)" class="lead-inlet-dot"
+                  style="animation-delay: 2.6s; offset-path: path('M 40 220 Q 120 220 180 160');" />
+
+                <!-- Outlet leads flowing out - Larger dots -->
+                <circle cx="0" cy="0" r="6.5" fill="var(--accent-blue)" class="lead-outlet-hot"
+                  style="animation-delay: 1.8s; offset-path: path('M 260 140 Q 340 90 440 90');" />
+                <circle cx="0" cy="0" r="6.5" fill="var(--accent-blue)" class="lead-outlet-hot"
+                  style="animation-delay: 3.8s; offset-path: path('M 260 140 Q 340 90 440 90');" />
+                <circle cx="0" cy="0" r="5.5" fill="var(--text-secondary)" class="lead-outlet-cold"
+                  style="animation-delay: 2.5s; offset-path: path('M 260 160 Q 340 210 440 210');" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Arquitectura Omnicanal (Animacion Sola) -->
+      <section class="slide" id="slide1-map" style="align-items: center; width: 100%;">
+        <div class="visual-side"
+          style="pointer-events: auto; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+
+          <svg width="100%" viewBox="0 0 640 440" fill="none" xmlns="http://www.w3.org/2000/svg"
+            style="width: 100%; max-width: 960px; height: auto; aspect-ratio: 640 / 440; display: block; margin: 0 auto; filter: drop-shadow(0 15px 40px rgba(0,0,0,0.035));">
+            <!-- Grid Pattern Background -->
+            <defs>
+              <pattern id="mapGridLarge" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--border-light)" stroke-width="1" />
+              </pattern>
+              <!-- Glowing Area for Charlie Core -->
+              <radialGradient id="glow-core" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0066cc" stop-opacity="0.25" />
+                <stop offset="50%" stop-color="#0066cc" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#0066cc" stop-opacity="0" />
+              </radialGradient>
+              <!-- Elegant Rotating Arrow Marker -->
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5"
+                orient="auto">
+                <path d="M 1 2 L 6 5 L 1 8" stroke="var(--accent-blue)" stroke-width="1.5" fill="none"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#mapGridLarge)" />
+
+            <!-- Connector lines (Left Channels to Charlie Core cx: 310, cy: 205) -->
+            <!-- WhatsApp (y: 70) -->
+            <path d="M 180 70 C 240 70 250 185 270 195" stroke="var(--border-subtle)" stroke-width="2" fill="none" />
+            <!-- Sitio Web (y: 160) -->
+            <path d="M 180 160 C 230 160 250 200 270 205" stroke="var(--border-subtle)" stroke-width="2" fill="none" />
+            <!-- Email Inbox (y: 250) -->
+            <path d="M 180 250 C 230 250 250 210 270 205" stroke="var(--border-subtle)" stroke-width="2" fill="none" />
+            <!-- Anuncios (y: 340) -->
+            <path d="M 180 340 C 240 340 250 225 270 215" stroke="var(--border-subtle)" stroke-width="2" fill="none" />
+
+            <!-- Connector line from Charlie Core to CRM (x: 460, y: 205) -->
+            <path d="M 334 205 Q 395 185 456 205" stroke="var(--accent-blue)" stroke-width="1.5" fill="none"
+              marker-end="url(#arrow-blue)" />
+
+            <!-- Channel 1: WhatsApp -->
+            <rect x="40" y="40" width="140" height="60" rx="6" stroke="var(--border-subtle)" stroke-width="1.5"
+              fill="var(--bg-secondary)" />
+            <circle cx="65" cy="70" r="14" fill="var(--accent-blue-soft)" />
+            <g transform="translate(58, 63)" stroke="var(--accent-blue)" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" fill="none">
+              <path d="M13 9a2 2 0 0 1-2 2H4.5L1 13V3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+            </g>
+            <text x="85" y="65" fill="var(--text-primary)" font-family="var(--font-headlines)" font-size="8.5"
+              font-weight="700">WhatsApp</text>
+            <text x="85" y="77" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="6.5">Canal
+              de Entrada</text>
+
+            <!-- Channel 2: Sitio Web -->
+            <rect x="40" y="130" width="140" height="60" rx="6" stroke="var(--border-subtle)" stroke-width="1.5"
+              fill="var(--bg-secondary)" />
+            <circle cx="65" cy="160" r="14" fill="var(--accent-blue-soft)" />
+            <g transform="translate(58, 153)" stroke="var(--accent-blue)" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" fill="none">
+              <circle cx="7" cy="7" r="6" />
+              <line x1="1" y1="7" x2="13" y2="7" />
+              <path d="M7 1a9 9 0 0 1 0 12 9 9 0 0 1 0-12" />
+            </g>
+            <text x="85" y="155" fill="var(--text-primary)" font-family="var(--font-headlines)" font-size="8.5"
+              font-weight="700">Sitio Web</text>
+            <text x="85" y="167" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="6.5">Formularios
+              Activos</text>
+
+            <!-- Channel 3: Email Inbox -->
+            <rect x="40" y="220" width="140" height="60" rx="6" stroke="var(--border-subtle)" stroke-width="1.5"
+              fill="var(--bg-secondary)" />
+            <circle cx="65" cy="250" r="14" fill="var(--accent-blue-soft)" />
+            <g transform="translate(58, 243)" stroke="var(--accent-blue)" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" fill="none">
+              <path d="M2 2h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" />
+              <polyline points="1,3.5 7,7.5 13,3.5" />
+            </g>
+            <text x="85" y="245" fill="var(--text-primary)" font-family="var(--font-headlines)" font-size="8.5"
+              font-weight="700">Email Inbox</text>
+            <text x="85" y="257" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="6.5">Leads
+              por Correo</text>
+
+            <!-- Channel 4: Anuncios -->
+            <rect x="40" y="310" width="140" height="60" rx="6" stroke="var(--border-subtle)" stroke-width="1.5"
+              fill="var(--bg-secondary)" />
+            <circle cx="65" cy="340" r="14" fill="var(--accent-blue-soft)" />
+            <g transform="translate(58, 333)" stroke="var(--accent-blue)" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" fill="none">
+              <path d="M1 4.5h2.5l4-3v11l-4-3H1v-5z" />
+              <path d="M10.5 4c.8.8.8 2.2 0 3" />
+              <path d="M12 2.5a5 5 0 0 1 0 6" />
+              <line x1="3.5" y1="9.5" x2="3.5" y2="12.5" />
+            </g>
+            <text x="85" y="335" fill="var(--text-primary)" font-family="var(--font-headlines)" font-size="8.5"
+              font-weight="700">Anuncios</text>
+            <text x="85" y="347" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="6.5">Meta &
+              Google Ads</text>
+
+            <!-- Central Processing Node: Charlie IA Core -->
+            <circle cx="310" cy="205" r="70" fill="url(#glow-core)" pointer-events="none" />
+            <!-- Outer orbital rings -->
+            <circle cx="310" cy="205" r="42" stroke="var(--accent-blue)" stroke-width="1" stroke-dasharray="2 3"
+              opacity="0.4" />
+            <circle cx="310" cy="205" r="30" stroke="var(--accent-blue)" stroke-width="1.5" class="beacon-wave"
+              style="--wave-color: var(--accent-blue);" />
+            <circle cx="310" cy="205" r="30" stroke="var(--accent-blue)" stroke-width="1.5" class="beacon-wave"
+              style="--wave-color: var(--accent-blue); animation-delay: 1.5s;" />
+
+            <!-- Grouped Central Node (Solid Blue Badge with Chip Icon) -->
+            <g class="charlie-core-group">
+              <circle cx="310" cy="205" r="24" fill="var(--accent-blue)" />
+              <g transform="translate(300, 195)" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" fill="none">
+                <rect x="3" y="3" width="14" height="14" rx="2" ry="2" />
+                <line x1="7" y1="1" x2="7" y2="3" />
+                <line x1="13" y1="1" x2="13" y2="3" />
+                <line x1="7" y1="17" x2="7" y2="19" />
+                <line x1="13" y1="17" x2="13" y2="19" />
+                <line x1="1" y1="7" x2="3" y2="7" />
+                <line x1="1" y1="13" x2="3" y2="13" />
+                <line x1="17" y1="7" x2="19" y2="7" />
+                <line x1="17" y1="13" x2="19" y2="13" />
+                <rect x="7" y="7" width="6" height="6" />
+              </g>
+            </g>
+
+            <!-- Core labels -->
+            <text x="310" y="295" fill="var(--text-primary)" font-family="var(--font-headlines)" font-size="9"
+              font-weight="600" text-anchor="middle" letter-spacing="0.04em">CHARLIE IA</text>
+            <text x="310" y="307" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="7"
+              text-anchor="middle">Calificación y Asignación</text>
+
+            <!-- Integration Target Node: CRM & ERP Core -->
+            <rect x="460" y="100" width="140" height="225" rx="8" stroke="var(--border-subtle)" stroke-width="1.5"
+              fill="var(--bg-secondary)" />
+            <rect x="468" y="108" width="124" height="209" rx="6" stroke="var(--border-light)" stroke-width="1"
+              stroke-dasharray="2 2" fill="none" />
+
+            <text x="530" y="126" fill="var(--text-primary)" font-family="var(--font-headlines)" font-size="9.5"
+              font-weight="700" text-anchor="middle" letter-spacing="0.02em">CRM y Sistemas</text>
+
+            <rect x="480" y="140" width="100" height="20" rx="3" fill="var(--bg-tertiary)" stroke="var(--border-subtle)"
+              stroke-width="0.8" />
+            <text x="530" y="152" fill="var(--text-primary)" font-family="var(--font-body)" font-size="7.5"
+              font-weight="600" text-anchor="middle">HubSpot CRM</text>
+
+            <rect x="480" y="170" width="100" height="20" rx="3" fill="var(--bg-tertiary)" stroke="var(--border-subtle)"
+              stroke-width="0.8" />
+            <text x="530" y="182" fill="var(--text-primary)" font-family="var(--font-body)" font-size="7.5"
+              font-weight="600" text-anchor="middle">Salesforce</text>
+
+            <rect x="480" y="200" width="100" height="20" rx="3" fill="var(--bg-tertiary)" stroke="var(--border-subtle)"
+              stroke-width="0.8" />
+            <text x="530" y="212" fill="var(--text-primary)" font-family="var(--font-body)" font-size="7.5"
+              font-weight="600" text-anchor="middle">Pipedrive CRM</text>
+
+            <rect x="480" y="230" width="100" height="20" rx="3" fill="var(--bg-tertiary)" stroke="var(--border-subtle)"
+              stroke-width="0.8" />
+            <text x="530" y="242" fill="var(--text-primary)" font-family="var(--font-body)" font-size="7.5"
+              font-weight="600" text-anchor="middle">Google Sheets</text>
+
+            <text x="530" y="280" fill="var(--accent-blue)" font-family="var(--font-body)" font-size="7"
+              font-weight="600" text-anchor="middle">INTEGRACIÓN OK</text>
+            <text x="530" y="292" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="6.5"
+              text-anchor="middle">Actualización Automática</text>
+
+            <!-- Labels on arrows -->
+            <text x="225" y="280" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="7"
+              font-weight="600" text-anchor="middle" transform="rotate(-30 225 280)">PIPELINE DE ASIGNACIÓN</text>
+            <text x="225" y="125" fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="7"
+              font-weight="600" text-anchor="middle" transform="rotate(30 225 125)">FLUJO DE CAPTACIÓN</text>
+
+            <!-- ================= ANIMATED PARTICLES ================= -->
+            <!-- Staggered data packets flowing from left to right -->
+            <!-- Inlet channels to Charlie IA -->
+            <circle cx="0" cy="0" r="4" fill="var(--accent-blue)" class="data-packet"
+              style="animation-delay: 0s; offset-path: path('M 180 70 C 240 70 250 185 270 195');" />
+            <circle cx="0" cy="0" r="4" fill="var(--accent-blue)" class="data-packet"
+              style="animation-delay: 1.5s; offset-path: path('M 180 160 C 230 160 250 200 270 205');" />
+            <circle cx="0" cy="0" r="4" fill="var(--accent-blue)" class="data-packet"
+              style="animation-delay: 3s; offset-path: path('M 180 250 C 230 250 250 210 270 205');" />
+            <circle cx="0" cy="0" r="4" fill="var(--accent-blue)" class="data-packet"
+              style="animation-delay: 4.5s; offset-path: path('M 180 340 C 240 340 250 225 270 215');" />
+
+            <!-- Outlet channel from Charlie IA to CRM systems -->
+            <circle cx="0" cy="0" r="3.5" fill="var(--accent-blue)" class="data-packet"
+              style="animation-delay: 1.5s; offset-path: path('M 334 205 Q 395 185 456 205');" />
+
+          </svg>
+
+          <!-- Legend row -->
+          <div
+            style="display: flex; justify-content: center; gap: 24px; font-size: 0.72rem; color: var(--text-secondary); width: 100%; margin-top: 24px; margin-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span
+                style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-blue); display: inline-block;"></span>
+              Canales Activos
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span
+                style="width: 8px; height: 8px; border-radius: 50%; background: var(--bg-secondary); border: 1.5px solid var(--accent-blue); display: inline-block;"></span>
+              Sincronizado
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Ciclo de Vida del Lead -->
+      <section class="slide" id="slide3">
+        <div class="label-group">
+          <span class="label-es">Proceso</span>
+          <span class="label-en">The Lead Journey</span>
+        </div>
+        <h2 class="headline">El ciclo de vida del lead en <em>segundos.</em></h2>
+        <p class="subtitle-en">The automated journey of a customer.</p>
+        <p class="explanation">Desde el primer contacto hasta el registro final, cada lead experimenta un recorrido
+          fluido estructurado en cuatro pasos clave.</p>
+
+        <div class="flow-diagram-container">
+          <div class="horizontal-flow">
+            <!-- Node 1 -->
+            <div class="flow-node">
+              <span class="flow-node-status active">Paso 01</span>
+              <h3 class="flow-node-title">Calificación</h3>
+              <p class="flow-node-desc">Identifica el perfil y el interés real del cliente al instante.</p>
+            </div>
+
+            <svg class="flow-arrow" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+
+            <!-- Node 2 -->
+            <div class="flow-node">
+              <span class="flow-node-status">Paso 02</span>
+              <h3 class="flow-node-title">Asignación</h3>
+              <p class="flow-node-desc">Conecta al cliente calificado con el asesor comercial en segundos.</p>
+            </div>
+
+            <svg class="flow-arrow" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+
+            <!-- Node 3 -->
+            <div class="flow-node">
+              <span class="flow-node-status">Paso 03</span>
+              <h3 class="flow-node-title">Seguimiento</h3>
+              <p class="flow-node-desc">Acompaña al prospecto día y noche, nutriendo el contacto de forma continua.</p>
+            </div>
+
+            <svg class="flow-arrow" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+
+            <!-- Node 4 -->
+            <div class="flow-node">
+              <span class="flow-node-status">Paso 04</span>
+              <h3 class="flow-node-title">Sincronización</h3>
+              <p class="flow-node-desc">Actualiza y registra los datos automáticamente en tus sistemas de ventas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Otras Automatizaciones -->
+      <section class="slide" id="slide7">
+        <div class="label-group">
+          <span class="label-es">Alcance</span>
+          <span class="label-en">Extended Capabilities</span>
+        </div>
+        <h2 class="headline">¿Qué más podemos <em>automatizar?</em></h2>
+        <p class="subtitle-en">What else can be solved with automation?</p>
+        <p class="explanation" style="margin-bottom: 24px;">Además del ruteo y calificación de leads, el motor
+          lógico de
+          Charlie se puede expandir para automatizar otros procesos operativos y comerciales clave.</p>
+
+        <div class="cards-row" style="grid-template-columns: repeat(5, 1fr); gap: 16px; width: 100%;">
+          <!-- Card 1 -->
+          <div class="capability-card"
+            style="min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 16px;">
+            <div>
+              <div class="card-icon-container"
+                style="margin-bottom: 16px; background: var(--accent-blue-soft); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <svg class="card-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="var(--accent-blue)" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                </svg>
+              </div>
+              <h3 class="card-title" style="font-size: 0.92rem; margin-bottom: 8px;">Facturación Automática</h3>
+              <p class="card-desc" style="font-size: 0.72rem; line-height: 1.4; color: var(--text-secondary);">
+                Emisión automática de facturas y registro de cobros en tu sistema contable sin digitación manual.
+              </p>
+            </div>
+            <div
+              style="font-family: var(--font-headlines); font-size: 0.62rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; margin-top: 12px;">
+              Administración</div>
+          </div>
+          <!-- Card 2 -->
+          <div class="capability-card"
+            style="min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 16px;">
+            <div>
+              <div class="card-icon-container"
+                style="margin-bottom: 16px; background: var(--accent-blue-soft); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <svg class="card-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="var(--accent-blue)" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <h3 class="card-title" style="font-size: 0.92rem; margin-bottom: 8px;">Soporte al Cliente</h3>
+              <p class="card-desc" style="font-size: 0.72rem; line-height: 1.4; color: var(--text-secondary);">
+                Respuestas rápidas a consultas recurrentes y derivación de casos complejos a asesores.</p>
+            </div>
+            <div
+              style="font-family: var(--font-headlines); font-size: 0.62rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; margin-top: 12px;">
+              Atención 24/7</div>
+          </div>
+          <!-- Card 3 -->
+          <div class="capability-card"
+            style="min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 16px;">
+            <div>
+              <div class="card-icon-container"
+                style="margin-bottom: 16px; background: var(--accent-blue-soft); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <svg class="card-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="var(--accent-blue)" stroke-width="2">
+                  <path
+                    d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z" />
+                </svg>
+              </div>
+              <h3 class="card-title" style="font-size: 0.92rem; margin-bottom: 8px;">Control de Inventario</h3>
+              <p class="card-desc" style="font-size: 0.72rem; line-height: 1.4; color: var(--text-secondary);">
+                Sincronización del stock disponible en tu tienda online al registrarse ventas o devoluciones.</p>
+            </div>
+            <div
+              style="font-family: var(--font-headlines); font-size: 0.62rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; margin-top: 12px;">
+              Logística</div>
+          </div>
+          <!-- Card 4 -->
+          <div class="capability-card"
+            style="min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 16px;">
+            <div>
+              <div class="card-icon-container"
+                style="margin-bottom: 16px; background: var(--accent-blue-soft); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <svg class="card-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="var(--accent-blue)" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <h3 class="card-title" style="font-size: 0.92rem; margin-bottom: 8px;">Reactivación de Clientes</h3>
+              <p class="card-desc" style="font-size: 0.72rem; line-height: 1.4; color: var(--text-secondary);">
+                Campañas automáticas por WhatsApp o correo para clientes que llevan tiempo sin comprar.</p>
+            </div>
+            <div
+              style="font-family: var(--font-headlines); font-size: 0.62rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; margin-top: 12px;">
+              Fidelización</div>
+          </div>
+          <!-- Card 5 -->
+          <div class="capability-card"
+            style="min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 16px;">
+            <div>
+              <div class="card-icon-container"
+                style="margin-bottom: 16px; background: var(--accent-blue-soft); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <svg class="card-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="var(--accent-blue)" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <h3 class="card-title" style="font-size: 0.92rem; margin-bottom: 8px;">Contratos y Documentos</h3>
+              <p class="card-desc" style="font-size: 0.72rem; line-height: 1.4; color: var(--text-secondary);">
+                Generación automática de propuestas comerciales, acuerdos y contratos listos para firma digital.</p>
+            </div>
+            <div
+              style="font-family: var(--font-headlines); font-size: 0.62rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; margin-top: 12px;">
+              Firma Digital</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Trazabilidad y Control -->
+      <section class="slide" id="slide4">
+        <div class="content-split">
+          <div class="text-side">
+            <div class="label-group">
+              <span class="label-es">Trazabilidad y Control</span>
+              <span class="label-en">Operational Safety</span>
+            </div>
+            <h2 class="headline">Transparencia Absoluta en<br><em>Cada Operación</em></h2>
+            <p class="subtitle-en">No es una caja negra: monitorea y audita cada acción.</p>
+            <p class="explanation">Charlie opera bajo reglas lógicas estrictas y documenta cada interacción,
+              garantizando que el equipo de ventas tenga visibilidad total de las decisiones automatizadas.</p>
+            <ul class="bullet-list">
+              <li class="bullet-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                <div class="bullet-text">
+                  <strong>Auditoría en Tiempo Real:</strong> Cada lead entrante registra su marca de tiempo, canal de
+                  origen y análisis de perfil exacto en tu sistema.
+                </div>
+              </li>
+              <li class="bullet-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                <div class="bullet-text">
+                  <strong>Reglas de Negocio Inviolables:</strong> Cero improvisaciones. El agente califica y asigna
+                  leads basándose estrictamente en tus políticas definidas.
+                </div>
+              </li>
+              <li class="bullet-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                <div class="bullet-text">
+                  <strong>Notificaciones Inmediatas:</strong> Alertas automáticas al ejecutivo comercial asignado,
+                  incluyendo el historial y contexto recopilado de la conversación.
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="visual-side">
+            <!-- Simulated CRM Console UI -->
+            <div class="browser-mockup">
+              <div class="browser-header">
+                <div class="browser-dots">
+                  <div class="browser-dot red"></div>
+                  <div class="browser-dot yellow"></div>
+                  <div class="browser-dot green"></div>
+                </div>
+                <div class="browser-address">
+                  <span>https://</span>charlie.agency.internal/historial_actividades
+                </div>
+              </div>
+              <div class="browser-content">
+                <div class="simulated-agent-workflow">
+                  <div class="workflow-bubble">
+                    <div class="bubble-label">Mensaje Recibido</div>
+                    [WhatsApp] Un cliente nuevo ha enviado un mensaje de consulta.
+                  </div>
+                  <div class="workflow-bubble agent">
+                    <div class="bubble-label">Charlie IA</div>
+                    [Análisis] Evaluando perfil: Interés Alto (Prioridad de atención).
+                  </div>
+                  <div class="workflow-bubble">
+                    <div class="bubble-label">Asignación</div>
+                    [Asignado] Ejecutivo comercial notificado y reunión agendada.
+                  </div>
+                </div>
+
+                <!-- Status indicator bar (non-technical) -->
+                <div
+                  style="margin-top: 16px; border-top: 1px solid var(--border-light); padding-top: 12px; font-family: var(--font-headlines); font-size: 0.76rem; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between;">
+                  <span>Estado de Operación: <strong>Monitoreando en tiempo real</strong></span>
+                  <span
+                    style="color: var(--accent-blue); font-weight: bold; font-size: 0.65rem; display: flex; align-items: center; gap: 4px;">
+                    <span class="status-dot"
+                      style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); display: inline-block;"></span>
+                    ACTIVO
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Metricas de Impacto / Rendimiento -->
+      <section class="slide" id="slide8">
+        <div class="content-split"
+          style="grid-template-columns: 1.1fr 1.4fr; gap: 4vw; width: 100%; align-items: center;">
+          <div class="text-side">
+            <div class="label-group">
+              <span class="label-es">Rendimiento</span>
+              <span class="label-en">Metrics</span>
+            </div>
+            <h1 class="headline" style="font-size: clamp(2rem, 3.8vw, 3rem);">Humano <br>vs. <em>Charlie IA</em>
+            </h1>
+            <p class="subtitle-en">Human vs. AI Scaling Performance</p>
+            <p class="explanation" style="margin-bottom: 24px;">Tu competencia contrata para sumar. Tú contratas
+              para
+              multiplicar. La única vía para crecer sin sacrificar márgenes es la automatización.</p>
+
+          </div>
+
+          <div class="visual-side" style="display: block;">
+            <!-- Gorgeous Custom Comparison Table -->
+            <div
+              style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 24px; box-shadow: var(--shadow-premium);">
+              <table class="charlie-table"
+                style="width: 100%; border-collapse: collapse; text-align: left; font-family: var(--font-body); font-size: 0.88rem;">
+                <thead>
+                  <tr style="border-bottom: 2px solid var(--border-subtle);">
+                    <th
+                      style="padding: 12px 8px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em;">
+                      Indicador</th>
+                    <th
+                      style="padding: 12px 8px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em;">
+                      Gestión Humana</th>
+                    <th
+                      style="padding: 12px 8px; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em;">
+                      Charlie IA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--border-light);">
+                    <td style="padding: 14px 8px; font-weight: 500; color: var(--text-primary);">Disponibilidad</td>
+                    <td style="padding: 14px 8px; color: var(--text-secondary);">40—45 h / sem</td>
+                    <td style="padding: 14px 8px; font-weight: 600; color: var(--accent-blue);">168 h (24/7/365)
+                    </td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border-light);">
+                    <td style="padding: 14px 8px; font-weight: 500; color: var(--text-primary);">Procesamiento</td>
+                    <td style="padding: 14px 8px; color: var(--text-secondary);">1 tarea • lineal</td>
+                    <td style="padding: 14px 8px; font-weight: 600; color: var(--accent-blue);">Ilimitado y
+                      Simultáneo
+                    </td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border-light);">
+                    <td style="padding: 14px 8px; font-weight: 500; color: var(--text-primary);">Latencia</td>
+                    <td style="padding: 14px 8px; color: var(--text-secondary);">Minutos a horas</td>
+                    <td style="padding: 14px 8px; font-weight: 600; color: var(--accent-blue);">&lt; 2 segundos</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border-light);">
+                    <td style="padding: 14px 8px; font-weight: 500; color: var(--text-primary);">Tasa de error</td>
+                    <td style="padding: 14px 8px; color: var(--text-secondary);">3—5 %</td>
+                    <td style="padding: 14px 8px; font-weight: 600; color: var(--accent-blue);">0% (Cero errores
+                      lógicos)
+                    </td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border-light);">
+                    <td style="padding: 14px 8px; font-weight: 500; color: var(--text-primary);">Escalabilidad</td>
+                    <td style="padding: 14px 8px; color: var(--text-secondary);">Lenta • contratación</td>
+                    <td style="padding: 14px 8px; font-weight: 600; color: var(--accent-blue);">Instantánea y sin
+                      límites
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Retorno de Inversion (ROI) -->
+      <section class="slide" id="slide4-cap">
+        <div class="label-group">
+          <span class="label-es">Impacto Financiero</span>
+          <span class="label-en">Return on Investment</span>
+        </div>
+        <h2 class="headline">Retorno de <em>Inversión.</em></h2>
+        <p class="subtitle-en">The financial and operational leverage of automation.</p>
+        <p class="explanation">La implementación de Charlie IA genera eficiencias operativas medibles y acelera el
+          pipeline comercial desde el primer mes.</p>
+
+        <div class="cards-row" style="grid-template-columns: repeat(3, 1fr); gap: 48px; width: 100%; margin-top: 32px;">
+          <!-- Metric 1 -->
+          <div
+            style="display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--border-subtle); padding-right: 24px; min-height: 240px;">
+            <div>
+              <div
+                style="font-family: var(--font-headlines); font-size: clamp(3rem, 5vw, 4rem); font-weight: 800; background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-violet) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; line-height: 1;">
+                +391%</div>
+              <h3
+                style="font-family: var(--font-headlines); font-size: 1.15rem; margin-bottom: 10px; font-weight: 600; color: var(--text-primary);">
+                Conversión de Leads</h3>
+              <p
+                style="font-family: var(--font-body); font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 16px;">
+                Atender prospectos en menos de 5 minutos multiplica la tasa de conversión frente a la respuesta promedio
+                de 30 minutos.
+              </p>
+            </div>
+            <div
+              style="font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; border-top: 1px solid var(--border-light); padding-top: 12px; width: 100%;">
+              Fuente: Harvard Business Review
+            </div>
+          </div>
+
+          <!-- Metric 2 -->
+          <div
+            style="display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--border-subtle); padding-right: 24px; min-height: 240px;">
+            <div>
+              <div
+                style="font-family: var(--font-headlines); font-size: clamp(3rem, 5vw, 4rem); font-weight: 800; background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-violet) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; line-height: 1;">
+                -80%</div>
+              <h3
+                style="font-family: var(--font-headlines); font-size: 1.15rem; margin-bottom: 10px; font-weight: 600; color: var(--text-primary);">
+                Costos de Calificación</h3>
+              <p
+                style="font-family: var(--font-body); font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 16px;">
+                Filtrado, scoring y derivación automatizados las 24 horas, eliminando la carga operativa del personal
+                comercial.
+              </p>
+            </div>
+            <div
+              style="font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; border-top: 1px solid var(--border-light); padding-top: 12px; width: 100%;">
+              Eficiencia Operativa Estimada
+            </div>
+          </div>
+
+          <!-- Metric 3 -->
+          <div style="display: flex; flex-direction: column; justify-content: space-between; min-height: 240px;">
+            <div>
+              <div
+                style="font-family: var(--font-headlines); font-size: clamp(3rem, 5vw, 4rem); font-weight: 800; background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-violet) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; line-height: 1;">
+                &lt; 90 días</div>
+              <h3
+                style="font-family: var(--font-headlines); font-size: 1.15rem; margin-bottom: 10px; font-weight: 600; color: var(--text-primary);">
+                Retorno de Inversión</h3>
+              <p
+                style="font-family: var(--font-body); font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 16px;">
+                La recuperación de ventas perdidas y el aumento en el volumen de leads calificados amortizan la
+                inversión inicial en el primer trimestre.
+              </p>
+            </div>
+            <div
+              style="font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; border-top: 1px solid var(--border-light); padding-top: 12px; width: 100%;">
+              Payback Period Proyectado
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: Cierre / Preguntas -->
+      <section class="slide" id="slide-cierre" style="align-items: center; text-align: center; width: 100%;">
+        <div
+          style="max-width: 900px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+
+          <div class="system-status-indicator" style="margin-bottom: 24px; align-self: center;">
+            <span class="status-dot"></span>
+            <span class="status-text">Fin de la Presentación</span>
+          </div>
+
+          <h1 class="headline" style="font-size: clamp(2.6rem, 5vw, 4rem); margin-bottom: 16px; text-align: center;">
+            ¡Muchas <em>Gracias</em>!</h1>
+
+          <p class="explanation"
+            style="font-size: 1.15rem; text-align: center; max-width: 600px; margin-bottom: 48px; margin-left: auto; margin-right: auto;">
+            ¿Tienen alguna pregunta o comentario sobre el Proyecto Charlie IA?</p>
+
+          <!-- Contact / Closing badge -->
+          <div
+            style="display: flex; gap: 24px; justify-content: center; align-items: center; padding: 12px 24px; border-radius: 20px; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); font-family: var(--font-body); font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 40px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>contacto@boosted.cl</span>
+            </div>
+            <span style="color: var(--border-subtle);">|</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>boosted.cl</span>
+            </div>
+          </div>
+
+          <img src="logo.png" alt="Charlie IA" class="logo-img" style="height: 48px; width: auto; object-fit: contain;">
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Controls Bar -->
+    <footer class="controls-wrapper">
+      <!-- Left side: Slide Counter -->
+      <div class="slide-number-indicator">
+        <span class="current-number" id="currentNum">01</span>
+        <span class="slash-divider">/</span>
+        <span class="total-number" id="totalNum">09</span>
+      </div>
+
+      <!-- Center: Keyboards Guide -->
+      <div class="keyboard-tip">
+        <span>Navega con</span>
+        <kbd class="kbd-badge">←</kbd>
+        <kbd class="kbd-badge">→</kbd>
+        <span>o</span>
+        <kbd class="kbd-badge">Space</kbd>
+      </div>
+
+      <!-- Right side: Nav Buttons -->
+      <div class="navigation-buttons">
+        <button class="nav-btn" id="prevBtn" aria-label="Slide anterior" disabled>
+          <svg viewBox="0 0 24 24">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button class="nav-btn" id="nextBtn" aria-label="Siguiente slide">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
